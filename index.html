@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <title>Kalender Hijriah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <div class="calendar-container">
+        <!-- HEADER -->
+        <div class="cal-header">
+          <div class="header-top">
+            <button
+              class="nav-btn"
+              id="prevMonth"
+              aria-label="Bulan sebelumnya"
+            >
+              &#8249;
+            </button>
+            <div class="header-titles">
+              <div class="month-masehi" id="monthMasehi">Juni 2026</div>
+              <div class="month-hijriah" id="monthHijriah">
+                Dzulhijjah 1447 – Muharram 1448
+              </div>
+            </div>
+            <button
+              class="nav-btn"
+              id="nextMonth"
+              aria-label="Bulan berikutnya"
+            >
+              &#8250;
+            </button>
+          </div>
+          <div class="today-strip" id="todayStrip">Ahad, 1 Muharram 1448 H</div>
+        </div>
+
+        <!-- DAY LABELS -->
+        <div class="day-labels">
+          <span class="day-lbl sunday">AHA</span>
+          <span class="day-lbl">SEN</span>
+          <span class="day-lbl">SEL</span>
+          <span class="day-lbl">RAB</span>
+          <span class="day-lbl">KAM</span>
+          <span class="day-lbl">JUM</span>
+          <span class="day-lbl saturday">SAB</span>
+        </div>
+
+        <!-- CALENDAR GRID -->
+        <div class="cal-grid" id="calGrid"></div>
+
+        <!-- LEGEND -->
+        <div class="legend">
+          <div class="legend-item">
+            <span class="legend-dot red"></span> Libur Nasional
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot green"></span> Hari Besar Islam
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot blue"></span> Puasa Sunnah (Ayyamul Bidh)
+          </div>
+        </div>
+
+        <!-- EVENT INFO -->
+        <div class="event-info" id="eventInfo" style="display: none">
+          <span id="eventText"></span>
+        </div>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>

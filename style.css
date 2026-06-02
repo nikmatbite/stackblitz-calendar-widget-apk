@@ -1,0 +1,352 @@
+/* ============================================================
+   KALENDER HIJRIAH–MASEHI  |  Dark Theme
+   ============================================================ */
+
+:root {
+  --bg-app: #0a0a0a;
+  --bg-card: #111111;
+  --bg-header: #000000;
+  --bg-today: #a5a5a5;
+  --bg-ayyamul: #1a3a5c;
+  --bg-selected: #2a2a2a;
+
+  --text-primary: #f0ead6;
+  --text-secondary: #888880;
+  --text-hijriah: #a09070;
+  --text-sunday: #e05050;
+  --text-saturday: #6090e0;
+  --text-holiday: #e05050;
+  --text-islam: #50c878;
+  --text-today: #0a0a0a;
+
+  --accent-gold: #c8a84b;
+  --accent-green: #50c878;
+  --accent-red: #e05050;
+  --accent-blue: #6090e0;
+
+  --border: #222222;
+  --border-strong: #333333;
+
+  --radius-card: 16px;
+  --radius-cell: 10px;
+
+  --font-main: 'DM Sans', sans-serif;
+  --font-arabic: 'Amiri', serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg-app);
+  font-family: var(--font-main);
+  color: var(--text-primary);
+}
+
+.app-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 12px;
+}
+
+/* ---- CARD ---- */
+.calendar-container {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--border);
+}
+
+/* ---- HEADER ---- */
+.cal-header {
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 12px 10px;
+}
+
+.nav-btn {
+  background: none;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 22px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+
+.nav-btn:active {
+  background: var(--border-strong);
+}
+
+.header-titles {
+  text-align: center;
+  flex: 1;
+  padding: 0 8px;
+}
+
+.month-masehi {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.month-hijriah {
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  color: var(--accent-gold);
+  margin-top: 3px;
+  letter-spacing: 0.01em;
+}
+
+.today-strip {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  padding: 7px 12px 10px;
+  letter-spacing: 0.03em;
+  border-top: 1px solid var(--border);
+}
+
+.today-strip span.hijriah-today {
+  color: var(--accent-gold);
+  font-family: var(--font-arabic);
+}
+
+/* ---- DAY LABELS ---- */
+.day-labels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 8px 6px 4px;
+  gap: 2px;
+}
+
+.day-lbl {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  padding: 4px 0;
+}
+
+.day-lbl.sunday {
+  color: var(--text-sunday);
+}
+.day-lbl.saturday {
+  color: var(--text-saturday);
+}
+
+/* ---- GRID ---- */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  padding: 4px 6px 10px;
+}
+
+/* ---- CELL ---- */
+.cal-cell {
+  position: relative;
+  aspect-ratio: 1 / 1.18;
+  border-radius: var(--radius-cell);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.12s;
+  overflow: hidden;
+  user-select: none;
+}
+
+.cal-cell:active {
+  background: var(--bg-selected) !important;
+  transform: scale(0.95);
+}
+
+/* faded cells (outside current month) */
+.cal-cell.outside {
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+/* sunday & saturday colors */
+.cal-cell.is-sunday .date-main {
+  color: var(--text-sunday);
+}
+.cal-cell.is-saturday .date-main {
+  color: var(--text-saturday);
+}
+
+/* TODAY */
+.cal-cell.is-today {
+  background: var(--bg-today) !important;
+  border-radius: var(--radius-cell);
+}
+.cal-cell.is-today .date-main {
+  color: var(--text-today) !important;
+  font-weight: 700;
+}
+.cal-cell.is-today .date-hijriah {
+  color: rgba(10, 10, 10, 0.65) !important;
+}
+
+/* AYYAMUL BIDH (puasa sunnah) */
+.cal-cell.ayyamul-bidh {
+  background: var(--bg-ayyamul);
+}
+.cal-cell.ayyamul-bidh .date-main {
+  color: #8bbfe8;
+}
+
+/* HARI LIBUR NASIONAL */
+.cal-cell.holiday-nasional .date-main {
+  color: var(--text-holiday) !important;
+}
+.cal-cell.holiday-nasional::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-red);
+}
+
+/* HARI BESAR ISLAM */
+.cal-cell.holiday-islam .date-main {
+  color: var(--text-islam) !important;
+}
+.cal-cell.holiday-islam::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-green);
+}
+
+/* both islam + nasional → merah tetap prioritas */
+.cal-cell.holiday-nasional.holiday-islam .date-main {
+  color: var(--text-holiday) !important;
+}
+.cal-cell.holiday-nasional.holiday-islam::after {
+  background: var(--accent-red);
+}
+
+/* SELECTED */
+.cal-cell.selected:not(.is-today) {
+  background: var(--bg-selected);
+  box-shadow: 0 0 0 1px var(--accent-gold);
+}
+
+/* DATE NUMBERS */
+.date-main {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.date-hijriah {
+  font-family: var(--font-arabic);
+  font-size: 9.5px;
+  color: var(--text-hijriah);
+  margin-top: 2px;
+  line-height: 1;
+}
+
+/* ---- LEGEND ---- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 8px 12px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.legend-dot.red {
+  background: var(--accent-red);
+}
+.legend-dot.green {
+  background: var(--accent-green);
+}
+.legend-dot.blue {
+  background: var(--accent-blue);
+}
+
+/* ---- EVENT INFO STRIP ---- */
+.event-info {
+  background: #1a1a1a;
+  border-top: 1px solid var(--border-strong);
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--text-primary);
+  min-height: 38px;
+  line-height: 1.4;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 360px) {
+  .date-main {
+    font-size: 16px;
+  }
+  .date-hijriah {
+    font-size: 9px;
+  }
+  .month-masehi {
+    font-size: 17px;
+  }
+}

@@ -1,11 +1,12 @@
 {
   "name": "Kalender Hijriah",
   "short_name": "Kalender",
-  "start_url": "/kalender-hijriah/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0a0a0a",
   "theme_color": "#0a0a0a",
   "orientation": "portrait",
+  "scope": "./",
   "icons": [
     {
       "src": "https://via.placeholder.com/192x192/0a0a0a/c8a84b?text=KH",
